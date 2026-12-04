@@ -5,13 +5,13 @@
 	"main": "dist/index.js",
 	"scripts": {
 		"build": "tsc",
-		"test": "NODE_OPTIONS=--enable-source-maps mocha --exit --file dist/tests/index.test.js",
+		"test": "mocha --enable-source-maps --exit --file dist/tests/index.test.js",
 		"lint": "eslint src",
 		"watch": "tsc -w",
-		"dev": "NODE_OPTIONS=--enable-source-maps nodemon -L -w ./dist -w ./src dist/index.js",
+		"dev": "nodemon --enable-source-maps -L -w ./dist -w ./src dist/index.js",
 		"start": "node dist/index.js",
 		"coverage": "c8 --all --reporter=lcov pnpm test",
-		"migration-generate": "typeorm migration:generate -d './dist/datasource.js'",
+		"migration-generate": "typeorm migration:generate -d ./dist/datasource.js",
 		"migration-create": "typeorm migration:create"
 	},
 	"repository": {
