@@ -1,4 +1,5 @@
 import { Application, Database } from '@smoke-trees/postgres-backend'
+import { log } from '../../log'
 import { container } from '../setup'
 import { ExampleControllerTest } from './app/ExampleTests/controller.test'
 import { ExampleServiceTest } from './app/ExampleTests/services.test'
@@ -13,7 +14,7 @@ app.loadControllers()
 describe('Test Suite', function () {
 	before(async function () {
 		await database.connect()
-		console.log(await database.ready)
+		log.info(`Database ready: ${await database.ready}`, 'ExampleTestSuite.before', {})
 		clearUserTable(database)
 	})
 	after(function () {})
