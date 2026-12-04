@@ -7,49 +7,63 @@ on:
     branches:
       - master
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
-    name: Test
-    runs-on: ${{ matrix.os }}
+    name: Test (Node ${{ matrix.node-version }})
+    runs-on: ubuntu-latest
     strategy:
       matrix:
-        os: [ubuntu-latest]
-        node-version: [24.x]
+        node-version: [26.x]
 
     services:
-      redis:
-        image: redis:7
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: mysecretpassword
+          POSTGRES_DB: postgres
         ports:
-          - 6379:6379
+          - 5432:5432
         options: >-
-          --health-cmd "redis-cli ping"
+          --health-cmd "pg_isready -U postgres"
           --health-interval 10s
           --health-timeout 5s
           --health-retries 5
 
+    env:
+      PGHOST: localhost
+      PGPORT: 5432
+      PGUSER: postgres
+      PGPASSWORD: mysecretpassword
+      PGDATABASE: postgres
+
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
+
+      # Reads the pnpm version from "packageManager" in package.json
+      - uses: pnpm/action-setup@v6
+
       - name: Use Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v1
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node-version }}
-
-      - name: Start Postgres
-        uses: harmon758/postgresql-action@v1
-        with:
-          postgresql version: '12'
-          postgresql db: 'digi_dukaan'
-          postgresql user: 'postgres'
-          postgresql password: 'mysecretpassword'
-
-      - name: install pnpm
-        run: npm i -g pnpm
+          cache: pnpm
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Build
-        run: npm run build
+      - name: Lint
+        run: pnpm lint
 
-      - name: Run tests and generate coverage report
-        run: npm test
+      - name: Check formatting
+        run: pnpm exec prettier . --check
+
+      - name: Build
+        run: pnpm build
+
+      - name: Test
+        run: pnpm test

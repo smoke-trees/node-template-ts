@@ -2,8 +2,7 @@
 	"compilerOptions": {
 		/* Basic Options */
 		"incremental": true /* Enable incremental compilation */,
-		"target": "ES2016" /* Specify ECMAScript target version: 'ES3' (default), 'ES5', 'ES2015', 'ES2016', 'ES2017', 'ES2018', 'ES2019', 'ES2020', or 'ESNEXT'. */,
-		"lib": ["ES2022.error"],
+		"target": "ES2023" /* TypeORM v1 requires ES2023; needs Node.js 20+ */,
 		"module": "commonjs" /* Specify module code generation: 'none', 'commonjs', 'amd', 'system', 'umd', 'es2015', 'es2020', or 'ESNext'. */,
 		"outDir": "dist",
 		/* Strict Type-Checking Options */
@@ -17,6 +16,7 @@
 		"forceConsistentCasingInFileNames": true /* Disallow inconsistently-cased references to the same file. */,
 		"experimentalDecorators": true,
 		"emitDecoratorMetadata": true,
+		"useDefineForClassFields": false /* Keep TypeORM/decorated class fields from being reset by define semantics */,
 		"types": ["mocha"]
 	},
 	"include": ["./src", "src/@types"]

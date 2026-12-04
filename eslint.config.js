@@ -6,7 +6,7 @@ const prettierConfig = require('eslint-config-prettier')
 module.exports = [
 	// Global ignores
 	{
-		ignores: ['node_modules/**', 'dist/**', 'coverage/**', '.nyc_output/**']
+		ignores: ['node_modules/**', 'dist/**', 'coverage/**']
 	},
 	// Base ESLint recommended config
 	eslint.configs.recommended,
