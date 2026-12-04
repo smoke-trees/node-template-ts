@@ -109,26 +109,6 @@ This backend is built using the smoke-trees ecosystem, specifically leveraging `
 - The `ServiceController` class is abstract and had pre-written routes for CRUD operations.
 - Only use the database object if what you are trying to do is not supported by the existing dao
 
-### TypeORM v1 rules
-
-This project runs TypeORM v1. Code written for 0.3 often breaks here.
-
-- A `null` or `undefined` value inside a find `where` (`read`, `readMany`, `find*`, `update`, `delete`) throws a `TypeORMError`. It is not skipped.
-  - Match nulls with `IsNull()`: `{ where: { deletedAt: IsNull() } }`.
-  - Leave optional filters out of the object instead of passing `undefined`: `{ ...(status && { status }) }`.
-  - Raw QueryBuilder `.where()` / `.andWhere()` are not affected.
-- Removed APIs, with what to use instead:
-  - `findByIds(ids)` → `findBy({ id: In(ids) })`
-  - `findOneById(id)` → `findOneBy({ id })`
-  - `Repository.exist()` → `exists()`
-  - String-array `select: ['id']` / `relations: ['user']` → object form `select: { id: true }` / `relations: { user: true }`
-  - The `join` find option → `relations`, or a QueryBuilder for inner joins
-  - `Connection`, `getConnection()`, `getRepository()` and the other global helpers → `database.getConnection()` from postgres-backend
-  - `@Column({ readonly: true })` → `@Column({ update: false })`
-- Columns marked `select: false` are not returned by reads. Use `addSelect` when you need them.
-- Non-nullable `ManyToOne` relations load with an INNER JOIN, so rows whose related entity is missing are excluded.
-- Upgrade guide: https://typeorm.io/docs/releases/1.0/upgrading-from-0.3
-
 ## Testing
 
 - Tests are located in `src/tests/`
@@ -155,7 +135,7 @@ This project runs TypeORM v1. Code written for 0.3 often breaks here.
 3. Add routes and validation in controllers
 4. Write tests for new functionality
 5. Run migrations for database schema changes
-6. Use `pnpm dev` for development with hot reload
+6. Use `npm run dev` for development with hot reload
 
 ## Function Rules
 
@@ -223,8 +203,7 @@ Docs: [https://github.com/smoke-trees/node-template-ts/wiki](https://github.com/
 
 ## Verification
 
-- Run `pnpm run build` to build the project and make sure it compiles
-- Run `pnpm lint` and fix every error. CI fails on lint errors
+- Run `pnpm run build` to build the project and make sure
 
 ## Linting (post verification)
 
