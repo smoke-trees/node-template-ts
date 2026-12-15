@@ -6,9 +6,7 @@ import {
 	ServiceController
 } from '@smoke-trees/postgres-backend'
 import { RequestHandler } from 'express'
-import { ParamsDictionary } from 'express-serve-static-core'
 import { inject, injectable } from 'inversify'
-import { ParsedQs } from 'qs'
 import { User } from './user.entity'
 import { UserService } from './user.service'
 
@@ -16,7 +14,7 @@ import { UserService } from './user.service'
 export class UserController extends ServiceController<User> {
 	public path: string = '/user'
 	protected controllers: Controller[]
-	protected mw: RequestHandler<ParamsDictionary, any, any, ParsedQs, Record<string, any>>[]
+	protected mw: RequestHandler[]
 	public service: UserService
 	constructor(
 		@inject(Application) app: Application,
